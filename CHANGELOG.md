@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.2 — 2026-12-02
+
+### Changed
+
+- The words of a block read are `bytes.read_u16_be` over the bytes the transaction filled, and `sx` is `bits.sign_extend`.  The second parameter of `sx` is named `width` where it was `bits`, since the module `bits` is called in its body; a call by position is unchanged and no answer changed.  The package needs novo 0.26.7 or later, whose reader over a `Vec[u8; N]` links no larger than the shifts on a device.
+- Image size of `examples/thermal_reader.nv`, flash total, before and after: 23,756 and 22,732 bytes on nrf52840-dk, 25,140 and 24,148 bytes on nrf54lm20-dk; unchanged at 9,448 bytes on nrf52-qemu.
+
 ## 0.1.1 — 2026-11-12
 
 The release depends on devices-nv 0.4.0 and embedded-hal-nv 0.4.0.

@@ -197,7 +197,7 @@ pub fn i2c_read_words<B: I2cBus>(bus: B, w: DeviceWiring, reg: Int, n: Int, var 
         if not dev_bus.wiring_read16_into(bus, w, reg + done, 2 * take, var b)
             return false
         for k in 0..take
-            let v = (b[2 * k] as Int << 8) | b[2 * k + 1] as Int
+            let v = bytes.read_u16_be(b, 2 * k)
             if at + done + k < dst.len()
                 dst[at + done + k] = v as u16
             else
@@ -219,13 +219,9 @@ pub fn i2c_setup<B: I2cBus>(bus: B, w: DeviceWiring, hz: Int) -> Bool [hw]
 
 // ── Decoding ─────────────────────────────────────────────────────────
 
-// The signed value of the low `bits` bits of `v`, two's complement.
-pub fn sx(v: Int, bits: Int) -> Int
-    let half = 1 << (bits - 1)
-    let m = v & ((half << 1) - 1)
-    if m >= half
-        return m - (half << 1)
-    m
+// The signed value of the low `width` bits of `v`, two's complement.
+pub fn sx(v: Int, width: Int) -> Int
+    bits.sign_extend(v, width)
 
 // The value of nibble `k`, 1 for the lowest, of a word.
 pub fn nib(v: Int, k: Int) -> Int

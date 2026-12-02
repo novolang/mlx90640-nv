@@ -24,7 +24,7 @@ cp "$PKG/examples/thermal_reader.nv" "$WORK/src/main.nv"
 cat > "$WORK/novo.toml" <<EOF
 [package]
 name    = "mlx90640-nv-device"
-version = "0.1.1"
+version = "0.1.2"
 main    = "src/main.nv"
 
 [dependencies]
